@@ -8,12 +8,12 @@
   var TABS = [
     { id: 'home', icon: '🏠', label: '홈', kid: true },
     { id: 'timeline', icon: '🗓️', label: '타임라인', kid: true },
-    { id: 'analysis', icon: '📈', label: '성적·분석', stage: 'M3', desc: 'KMA·학원 평가·SR·리딩앤 추이와 단원별 정답률, 오답 원인을 비교합니다.' },
+    { id: 'analysis', icon: '📈', label: '성적·분석' },
     { id: 'books', icon: '📚', label: '서재', kid: true },
     { id: 'scans', icon: '🗂️', label: '스캔함' },
     { id: 'notes', icon: '📝', label: '상담노트', stage: 'M4', desc: '학원·학교 상담과 관찰 메모를 날짜·기관·과목별로 찾아봅니다. 부모만 볼 수 있습니다.' },
     { id: 'money', icon: '💳', label: '지출·일정', stage: 'M4', desc: '응시료·캠프·학원·교재 지출과 다가오는 일정을 정리합니다.' },
-    { id: 'report', icon: '🖨️', label: '리포트', stage: 'M3', desc: '원하는 항목만 골라 A4 1~2장으로 인쇄하거나 PDF로 저장합니다.' }
+    { id: 'report', icon: '🖨️', label: '리포트' }
   ];
   var views = {}, current = null;
 

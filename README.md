@@ -14,6 +14,8 @@
 | `js/home.js` `js/timeline.js` `js/books.js` | 홈, 타임라인, 서재 |
 | `js/scanfile.js` `js/scans.js` | 스캔 읽기·줄이기(WebP), 클리너 파일명 규칙, 스캔함 |
 | `js/draft.js` `js/review.js` | AI 작업 묶음과 초안, 검수 화면 |
+| `js/insight.js` `js/chart.js` | 분석 계산(추이·단원 정답률·오답 원인·인사이트 규칙), 차트 |
+| `js/analysis.js` `js/report.js` | 성적·분석 화면, A4 리포트 |
 | `tools/scan-prompt.md` | AI 작업 묶음에 들어가는 지시문과 초안 형식 |
 | `supabase/` | `study_` 테이블, RLS, `study-scans` 버킷, 검수 확정 함수 정의 (이미 적용됨, 여러 번 실행해도 된다) |
 | `vendor/` | supabase-js, pdf.js 5.7.284, JSZip 3.10.2 |
@@ -41,7 +43,7 @@
 | M0 | 스키마·버킷·RLS, 로그인, 역할별 메뉴, 홈 | 완료 |
 | M1 | 타임라인, 서재, 시험 수동 등록, 아이 읽기 화면 | 완료 |
 | M2 | 스캔 업로드·압축, 검수 화면, AI 작업 묶음 내보내기/가져오기 | 완료 |
-| M3 | 성적 비교·인사이트, A4 리포트 | |
+| M3 | 성적 비교·인사이트, A4 리포트 | 완료 |
 | M4 | 상담 노트, 지출·일정 | |
 
 ## 로컬에서 보기

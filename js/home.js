@@ -76,10 +76,13 @@
         S.list('family_ddays', { order: 'dday_date' }),
         parent ? adminStat() : null
       ]).then(function (r) {
+        return parent ? window.StudyInsight.load(r[0]).then(function (d) { return r.concat(d); }) : r;
+      }).then(function (r) {
         var g = U.gradeOf(t), ach = r[0].ach;
         el.innerHTML =
           '<p class="lead">' + U.esc(cfg.kidName || '') + ' · 현재 ' + (g ? g.label : '') +
           (ach.updatedAt ? ' · 성취 데이터 ' + U.fmtDate(ach.updatedAt.slice(0, 10)) + ' 갱신' : '') + '</p>' +
+          (parent ? window.StudyInsight.cardsHtml(r[4]) : '') +
           '<div class="grid">' + achCard(r[0].items, ach.linked) + indexCard(ach) + (parent ? adminCard(r[3]) : '') + planCard(r[1], r[2]) + '</div>';
       });
     }
