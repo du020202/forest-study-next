@@ -16,3 +16,9 @@
 # 임의 SQL 실행 / 네트워크 / 비밀값 / 예약 작업
 \b(dblink\w*|query_to_xml\w*|cursor_to_xml\w*)\b
 \b(http\w*|net|vault|cron)\b
+
+# 글자를 이어 붙여 위 차단을 피하는 동적 SQL
+\bexecute\b
+
+# 기존 앱의 테이블 (읽기만 해도 물어봅니다)
+\b(family|lib|kakao)_\w*
