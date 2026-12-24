@@ -31,9 +31,10 @@
       tile('리딩앤 레벨', rn.level !== undefined && rn.level !== null ? 'Lv.' + rn.level : '', rn.stage && rn.stage.name ? rn.stage.name : '') +
       '</div>');
   }
-  function planCard(plans, ddays) {
+  function planCard(plans, ddays, notes) {
     var list = plans.map(function (p) { return { date: p.plan_date, label: p.title, emoji: p.emoji || '📌', sub: p.org }; })
       .concat(ddays.map(function (d) { return { date: d.dday_date, label: d.label, emoji: d.emoji || '📅', sub: '가족 D-Day' }; }))
+      .concat(notes.filter(window.StudyNotes.todo).map(function (n) { return { date: n.follow_up_on, label: window.StudyNotes.title(n), emoji: '📝', sub: '상담 후 확인' }; }))
       .filter(function (x) { var n = U.daysUntil(x.date); return n !== null && n >= 0; })
       .sort(function (a, b) { return a.date.localeCompare(b.date); }).slice(0, 5);
     var rows = list.map(function (x) {
@@ -74,7 +75,8 @@
         R.load(),
         S.list('study_plans', { order: 'plan_date', eq: { status: 'planned' } }),
         S.list('family_ddays', { order: 'dday_date' }),
-        parent ? adminStat() : null
+        parent ? adminStat() : null,
+        parent ? S.list('study_notes') : []
       ]).then(function (r) {
         return parent ? window.StudyInsight.load(r[0]).then(function (d) { return r.concat(d); }) : r;
       }).then(function (r) {
@@ -82,8 +84,8 @@
         el.innerHTML =
           '<p class="lead">' + U.esc(cfg.kidName || '') + ' · 현재 ' + (g ? g.label : '') +
           (ach.updatedAt ? ' · 성취 데이터 ' + U.fmtDate(ach.updatedAt.slice(0, 10)) + ' 갱신' : '') + '</p>' +
-          (parent ? window.StudyInsight.cardsHtml(r[4]) : '') +
-          '<div class="grid">' + achCard(r[0].items, ach.linked) + indexCard(ach) + (parent ? adminCard(r[3]) : '') + planCard(r[1], r[2]) + '</div>';
+          (parent ? window.StudyInsight.cardsHtml(r[5]) : '') +
+          '<div class="grid">' + achCard(r[0].items, ach.linked) + indexCard(ach) + (parent ? adminCard(r[3]) : '') + planCard(r[1], r[2], r[4]) + '</div>';
       });
     }
   });

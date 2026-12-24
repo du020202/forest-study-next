@@ -4,15 +4,15 @@
 (function () {
   'use strict';
   var S = window.StudySupa, U = window.StudyUtil, cfg = window.STUDY_CONFIG || {};
-  /* kid: 아이 계정에도 보이는 탭. stage: 아직 만들지 않은 탭이 열리는 단계 */
+  /* kid: 아이 계정에도 보이는 탭. */
   var TABS = [
     { id: 'home', icon: '🏠', label: '홈', kid: true },
     { id: 'timeline', icon: '🗓️', label: '타임라인', kid: true },
     { id: 'analysis', icon: '📈', label: '성적·분석' },
     { id: 'books', icon: '📚', label: '서재', kid: true },
     { id: 'scans', icon: '🗂️', label: '스캔함' },
-    { id: 'notes', icon: '📝', label: '상담노트', stage: 'M4', desc: '학원·학교 상담과 관찰 메모를 날짜·기관·과목별로 찾아봅니다. 부모만 볼 수 있습니다.' },
-    { id: 'money', icon: '💳', label: '지출·일정', stage: 'M4', desc: '응시료·캠프·학원·교재 지출과 다가오는 일정을 정리합니다.' },
+    { id: 'notes', icon: '📝', label: '상담노트' },
+    { id: 'money', icon: '💳', label: '지출·일정' },
     { id: 'report', icon: '🖨️', label: '리포트' }
   ];
   var views = {}, current = null;
@@ -21,13 +21,6 @@
   function visibleTabs() { return TABS.filter(function (t) { return S.isParent() || t.kid; }); }
   function tab(id, view) { views[id] = view; }
 
-  function placeholder(t) {
-    return '<div class="empty">' +
-      '<div class="empty-ic">' + t.icon + '</div>' +
-      '<b>' + U.esc(t.label) + '</b>' +
-      '<p>' + U.esc(t.desc || '') + '</p>' +
-      '<span class="chip">' + U.esc(t.stage) + ' 단계에서 열립니다</span></div>';
-  }
   function show(id) {
     var tabs = visibleTabs();
     var t = tabs.filter(function (x) { return x.id === id; })[0] || tabs[0];
@@ -40,7 +33,6 @@
     var main = $('#main');
     main.innerHTML = '<header class="page-h"><h1>' + U.esc(t.label) + '</h1><div class="page-tools" id="pageTools"></div></header><div id="view"></div>';
     var el = $('#view');
-    if (!views[t.id]) { el.innerHTML = placeholder(t); return; }
     el.innerHTML = '<div class="loading">불러오는 중…</div>';
     Promise.resolve().then(function () { return views[t.id].render(el, $('#pageTools')); }).catch(function (e) {
       /* 그 사이 다른 탭으로 옮겼으면 덮어쓰지 않는다 */
