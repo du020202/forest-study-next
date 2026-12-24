@@ -7,9 +7,9 @@
   /* kid: 아이 계정에도 보이는 탭. stage: 아직 만들지 않은 탭이 열리는 단계 */
   var TABS = [
     { id: 'home', icon: '🏠', label: '홈', kid: true },
-    { id: 'timeline', icon: '🗓️', label: '타임라인', kid: true, stage: 'M1', desc: '초1부터 지금까지 시험·수상·캠프·완독을 학년별 연대기로 봅니다.' },
+    { id: 'timeline', icon: '🗓️', label: '타임라인', kid: true },
     { id: 'analysis', icon: '📈', label: '성적·분석', stage: 'M3', desc: 'KMA·학원 평가·SR·리딩앤 추이와 단원별 정답률, 오답 원인을 비교합니다.' },
-    { id: 'books', icon: '📚', label: '서재', kid: true, stage: 'M1', desc: '문제집을 진행중 / 완독 / 보류로 나눠 단원별 정답률과 한줄평을 남깁니다.' },
+    { id: 'books', icon: '📚', label: '서재', kid: true },
     { id: 'scans', icon: '🗂️', label: '스캔함', stage: 'M2', desc: '시험지·상장·오답 페이지를 올리고, 검수한 뒤 기록으로 확정합니다.' },
     { id: 'notes', icon: '📝', label: '상담노트', stage: 'M4', desc: '학원·학교 상담과 관찰 메모를 날짜·기관·과목별로 찾아봅니다. 부모만 볼 수 있습니다.' },
     { id: 'money', icon: '💳', label: '지출·일정', stage: 'M4', desc: '응시료·캠프·학원·교재 지출과 다가오는 일정을 정리합니다.' },

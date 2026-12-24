@@ -89,7 +89,15 @@
   }
   function insert(table, row) { return sb().from(table).insert(row).select().single().then(data); }
   function update(table, id, patch) { return sb().from(table).update(patch).eq('id', id).select().single().then(data); }
-  function remove(table, id) { return sb().from(table).delete().eq('id', id).then(data); }
+  function upsert(table, rows) { return rows.length ? sb().from(table).upsert(rows).then(data) : Promise.resolve(); }
+  /* RLS 가 막은 삭제는 오류 없이 0행이 된다. 지워진 행을 받아 확인한다 */
+  function removeMany(table, ids) {
+    if (!ids.length) return Promise.resolve();
+    return sb().from(table).delete().in('id', ids).select('id').then(data).then(function (rows) {
+      if (rows.length !== ids.length) throw new Error('일부를 삭제하지 못했어요. 새로고침 후 다시 확인해 주세요');
+    });
+  }
+  function remove(table, id) { return removeMany(table, [id]); }
 
   /* 가족 대시보드가 받는 생성 데이터 한 구획. 없으면 null */
   function feed(section) {
@@ -109,7 +117,7 @@
     sb: sb, open: open, signOut: signOut,
     member: function () { return member; },
     isParent: function () { return !!member && member.role === 'parent'; },
-    list: list, count: count, insert: insert, update: update, remove: remove,
+    list: list, count: count, insert: insert, update: update, remove: remove, upsert: upsert, removeMany: removeMany,
     feed: feed, signedUrl: signedUrl
   };
 })();

@@ -1,25 +1,22 @@
 /* 홈: 최근 성취(가족 대시보드 연동), 다가오는 일정, (부모) 검수 대기와 보관 용량 */
 (function () {
   'use strict';
-  var S = window.StudySupa, U = window.StudyUtil, A = window.StudyAch, cfg = window.STUDY_CONFIG || {};
+  var S = window.StudySupa, U = window.StudyUtil, R = window.StudyRecords, cfg = window.STUDY_CONFIG || {};
 
   function card(cls, title, tag, body) {
     return '<section class="card ' + cls + '"><div class="ch"><b>' + title + '</b>' +
       (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>' + body + '</section>';
   }
-  function achCard(ach) {
-    if (!ach.linked && !ach.records.length) {
-      return card('span-7', '최근 성취', '연동 대기',
-        '<p class="muted">가족 대시보드 성취 데이터가 아직 도착하지 않았어요. 피클이 다음에 동기화하면 여기에 나타납니다.</p>');
-    }
-    var rows = ach.records.slice(0, 6).map(function (r) {
-      var g = U.gradeOf(r.when), c = A.cat(r.cat);
-      return '<li class="row"><span class="seal">' + U.esc(r.emoji || '🏅') + '</span>' +
-        '<div class="rt"><b>' + U.esc(r.name) + '</b><p>' + U.esc([c.label, r.sub].filter(Boolean).join(' · ')) + '</p></div>' +
-        '<div class="rv"><b>' + U.esc(r.value) + '</b><p>' + U.esc(r.monthOnly ? U.fmtMonth(r.when) : U.fmtDate(r.when)) + (g ? ' · ' + g.label : '') + '</p></div></li>';
+  function achCard(items, linked) {
+    var rows = items.slice(0, 6).map(function (i) {
+      var g = U.gradeOf(i.when);
+      return '<li class="row"><span class="seal">' + U.esc(i.emoji) + '</span>' +
+        '<div class="rt"><b>' + U.esc(i.title) + '</b><p>' + U.esc(i.sub) + '</p></div>' +
+        '<div class="rv"><b>' + U.esc(i.value) + '</b><p>' + U.esc(R.whenText(i)) + (g ? ' · ' + g.label : '') + '</p></div></li>';
     }).join('');
-    return card('span-7', '최근 성취', '가족 대시보드 연동 · ' + ach.records.length + '건',
-      rows ? '<ul class="rows">' + rows + '</ul>' : '<p class="muted">기록이 없어요.</p>');
+    return card('span-7', '최근 성취', '<a href="#timeline">전체 ' + items.length + '건 보기</a>',
+      (rows ? '<ul class="rows">' + rows + '</ul>' : '<p class="muted">기록이 없어요.</p>') +
+      (linked ? '' : '<p class="muted">가족 대시보드 성취 데이터는 아직 도착하지 않았어요.</p>'));
   }
   function indexCard(ach) {
     var sr = (ach.ren.sr || {}), ar = (ach.ren.ar || {}), rn = ach.readn || {};
@@ -74,16 +71,16 @@
     render: function (el) {
       var parent = S.isParent(), t = U.today();
       return Promise.all([
-        A.load(),
+        R.load(),
         S.list('study_plans', { order: 'plan_date', eq: { status: 'planned' } }),
         S.list('family_ddays', { order: 'dday_date' }),
         parent ? adminStat() : null
       ]).then(function (r) {
-        var g = U.gradeOf(t);
+        var g = U.gradeOf(t), ach = r[0].ach;
         el.innerHTML =
           '<p class="lead">' + U.esc(cfg.kidName || '') + ' · 현재 ' + (g ? g.label : '') +
-          (r[0].updatedAt ? ' · 성취 데이터 ' + U.fmtDate(r[0].updatedAt.slice(0, 10)) + ' 갱신' : '') + '</p>' +
-          '<div class="grid">' + achCard(r[0]) + indexCard(r[0]) + (parent ? adminCard(r[3]) : '') + planCard(r[1], r[2]) + '</div>';
+          (ach.updatedAt ? ' · 성취 데이터 ' + U.fmtDate(ach.updatedAt.slice(0, 10)) + ' 갱신' : '') + '</p>' +
+          '<div class="grid">' + achCard(r[0].items, ach.linked) + indexCard(ach) + (parent ? adminCard(r[3]) : '') + planCard(r[1], r[2]) + '</div>';
       });
     }
   });

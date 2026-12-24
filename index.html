@@ -13,6 +13,7 @@
 <style>
   /* 색과 모양은 가족 대시보드 / 도서관 대시보드(-next)와 같은 값을 쓴다 */
   :root{
+    color-scheme:light dark;
     --bg:#f2f4f6; --bg2:#e9ecf0; --card:#ffffff; --card2:#f4f6f8;
     --line:#eef1f4; --line2:#e3e8ef;
     --fg:#191f28; --ink2:#4e5968; --muted:#6b7684; --muted2:#8b95a1;
@@ -121,6 +122,85 @@
   .login-err{min-height:1.2rem;font-size:0.82rem;color:var(--bad)}
   .login-box .btn{padding:0.8rem;font-size:1rem}
 
+  /* ---------- 창과 폼 ---------- */
+  .dlg{width:min(36rem,calc(100vw - 1.6rem));max-height:calc(100dvh - 2rem);overflow:auto;border:0;border-radius:1.4rem;padding:1.3rem 1.4rem;
+    background:var(--card);color:var(--fg);box-shadow:0 18px 60px rgba(0,0,0,.25)}
+  .dlg.wide{width:min(48rem,calc(100vw - 1.6rem))}
+  .dlg::backdrop{background:rgba(15,20,28,.45)}
+  .dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:0.9rem}
+  .dlg-h h2{font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}
+  .flds{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem 0.9rem}
+  .fld{grid-column:span 2;min-width:0}.fld.half{grid-column:span 1}
+  .fld label{display:block;font-size:0.82rem;font-weight:700;color:var(--ink2);margin-bottom:0.25rem}
+  .fld label i{font-style:normal;font-weight:600;color:var(--accent);font-size:0.74rem}
+  .fld small{display:block;color:var(--muted);font-size:0.76rem;margin-top:0.2rem}
+  .fld input,.fld select,.fld textarea,.tbl input{width:100%;min-width:0;padding:0.6rem 0.7rem;border:1px solid var(--line2);border-radius:0.7rem;background:var(--card)}
+  .fld textarea{resize:vertical}
+  .chk{grid-column:span 2;display:flex;align-items:center;gap:0.5rem;font-weight:600;font-size:0.92rem}
+  .chk input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+  .frm-err{min-height:1.3rem;margin-top:0.5rem;font-size:0.86rem;color:var(--bad)}
+  .frm-b{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+  .frm-b .sp{flex:1}
+  .btn.danger{color:var(--bad)}
+  a.btn{display:inline-block;color:inherit;text-decoration:none}
+  .tag a{color:inherit}
+  .info{display:grid;grid-template-columns:auto 1fr;gap:0.45rem 1rem;margin:0 0 1rem;font-size:0.94rem}
+  .info dt{color:var(--muted);white-space:nowrap}
+  .info dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  h3.sub{font-size:1rem;margin:1.2rem 0 0.6rem}
+
+  /* ---------- 타임라인 ---------- */
+  .rail{display:flex;gap:0.5rem;overflow-x:auto;padding:0.7rem 0 0.9rem}
+  .stop{flex:1 0 4.6rem;border:0;background:var(--card);border-radius:1rem;box-shadow:var(--sh);padding:0.6rem 0.5rem;cursor:pointer;text-align:center}
+  .stop b,.stop span{display:block}
+  .stop span{font-size:0.76rem;color:var(--muted)}
+  .stop:disabled{cursor:default;box-shadow:none;background:var(--bg2);color:var(--muted)}
+  .stop.now{outline:2px solid var(--accent);outline-offset:-2px}
+  .chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.4rem 0 1rem}
+  .fchip{border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:0.38rem 0.85rem;font-size:0.86rem;font-weight:600;color:var(--ink2);cursor:pointer}
+  .fchip span{color:var(--muted)}
+  .fchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .fchip.on span{color:inherit}
+  .tl{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem;margin-bottom:1.3rem;scroll-margin-top:4.5rem}
+  .tl header{padding-top:0.7rem}
+  .tl header h2{font-size:1.35rem;font-weight:800}
+  .tl header span{font-size:0.8rem;color:var(--muted)}
+  .tl ol{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:2px solid var(--line2);display:grid;gap:0.55rem}
+  .tl li{position:relative;min-width:0}
+  .tl li::before{content:'';position:absolute;left:-1.5rem;top:50%;width:0.65rem;height:0.65rem;margin-top:-0.33rem;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .tl-i{width:100%;display:flex;align-items:center;gap:0.8rem;border:0;background:var(--card);border-radius:1.1rem;box-shadow:var(--sh);padding:0.75rem 1rem;text-align:left;cursor:pointer}
+  .tl-i:hover,.book:hover{background:var(--card2)}
+  .tl-i .rt>span,.tl-i .rv>span{display:block;font-size:0.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- 서재 ---------- */
+  .shelf{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:0.95rem;align-items:start}
+  .col{background:var(--bg2);border-radius:var(--r);padding:0.9rem;display:grid;gap:0.6rem;min-width:0}
+  .col header{display:flex;justify-content:space-between;align-items:center;padding:0 0.2rem}
+  .col header h2{font-size:1.02rem}
+  .col-e{color:var(--muted);font-size:0.88rem;text-align:center;padding:1.4rem 0}
+  .book{display:grid;gap:0.35rem;width:100%;border:0;background:var(--card);border-radius:1rem;box-shadow:var(--sh);padding:0.9rem 1rem;text-align:left;cursor:pointer;min-width:0}
+  .bk-t{display:flex;justify-content:space-between;gap:0.4rem;overflow-wrap:anywhere}
+  .bk-m{font-size:0.8rem;color:var(--muted)}
+  .bk-m em{font-style:normal;font-weight:700;color:var(--bad)}
+  .bk-n{font-size:0.86rem;color:var(--ink2);overflow-wrap:anywhere}
+  .stars{color:var(--warn);white-space:nowrap}.stars i{font-style:normal;color:var(--track)}
+  .rate{display:flex;align-items:center;gap:0.6rem}
+  .rate .bar{flex:1}.rate b{font-size:0.86rem}
+  .rate.low .bar i{background:var(--bad)}.rate.low b,.pct.low{color:var(--bad)}
+  .units{display:grid;gap:0.6rem}
+  .units li{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center;font-size:0.92rem}
+  .tblw{overflow-x:auto}
+  .tbl{width:100%;border-collapse:collapse;min-width:34rem}
+  .tbl th{font-size:0.78rem;color:var(--muted);text-align:left;padding:0 0.25rem 0.3rem;white-space:nowrap}
+  .tbl td{padding:0.2rem 0.25rem}
+  .tbl th:first-child{width:36%}
+  .tbl .pct{font-weight:700;font-size:0.9rem;white-space:nowrap}
+  @media (max-width:700px){
+    .shelf{grid-template-columns:minmax(0,1fr)}
+    .tl{grid-template-columns:minmax(0,1fr);gap:0.4rem}
+    .tl header{display:flex;align-items:baseline;gap:0.6rem;padding:0}
+  }
+
   /* ---------- 태블릿 세로 / 좁은 화면: 메뉴를 위로 ---------- */
   @media (max-width:1100px){
     .app{grid-template-columns:minmax(0,1fr)}
@@ -131,12 +211,12 @@
     .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
     .nav::-webkit-scrollbar{display:none}
     .nav a{padding:0.5rem 0.75rem;font-size:0.9rem}
+    .nav a .ic{display:none}
     .acct{padding:0.35rem 0.4rem 0.35rem 0.75rem;flex:0 0 auto}
     .main{padding-top:1.1rem}
   }
   @media (max-width:820px){
     .span-5,.span-7{grid-column:span 12}
-    .nav a .ic{display:none}
     .acct b{display:none}
     .acct{padding:0;background:none}
   }
@@ -162,8 +242,12 @@
 <script src="config.js"></script>
 <script src="supa-study.js"></script>
 <script src="js/util.js"></script>
+<script src="js/form.js"></script>
 <script src="js/ach.js"></script>
+<script src="js/records.js"></script>
 <script src="js/app.js"></script>
 <script src="js/home.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/books.js"></script>
 </body>
 </html>
