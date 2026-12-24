@@ -300,6 +300,33 @@
   .nt-b,.nt-f{font-size:0.92rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap}
   .nt-f{color:var(--ink2);-webkit-line-clamp:2}
   .late{color:var(--bad)!important}
+  /* ---------- 피드백, 수업·숙제 링크 ---------- */
+  .bw.on{background:var(--mintl)}
+  .fb-nf{margin-top:0.95rem}
+  .fb-card{display:grid;gap:0.45rem;cursor:pointer;overflow-wrap:anywhere}
+  .fb-card:hover{background:var(--card2)}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap}
+  .fb-src b{font-size:0.96rem}
+  .fb-subs,.fb-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+  .fb-body{font-size:0.93rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .fb-st{background:var(--mintl);color:var(--accent)}
+  .fb-wk{background:var(--danger-soft);color:var(--bad)}
+  .fb-todo{padding-top:0.35rem;border-top:1px solid var(--line)}
+  .fb-chk{font-size:0.86rem;font-weight:600;cursor:pointer}
+  .fb-done{text-decoration:line-through;color:var(--muted)}
+  .lk-card{display:grid;gap:0.5rem;overflow-wrap:anywhere}
+  .lk-h{display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem}
+  .lk-h>div{display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap}
+  .lk-h b{font-size:1.02rem}
+  .lk-pub{background:var(--mintl);color:var(--accent)}
+  .lk-meta{display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap}
+  .lk-id{display:inline-flex;align-items:center;gap:0.25rem;font-size:0.84rem;color:var(--ink2)}
+  .lk-id code{background:var(--card2);padding:0.15rem 0.45rem;border-radius:0.45rem;font-size:0.82rem}
+  .lk-cp{padding:0.2rem 0.45rem;font-size:0.76rem}
+  .lk-memo{font-size:0.88rem;color:var(--ink2);white-space:pre-wrap}
+  .lk-url{font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lk-act{display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;padding-top:0.2rem}
+  .lk-act .sp{flex:1}
   .rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
   .rows.two .row:nth-child(2){border-top:0;padding-top:0.1rem}
   .dd{color:var(--accent);white-space:nowrap}
@@ -425,6 +452,8 @@
 <script src="js/insight.js"></script>
 <script src="js/chart.js"></script>
 <script src="js/notes.js"></script>
+<script src="js/feedback.js"></script>
+<script src="js/links.js"></script>
 <script src="js/money.js"></script>
 <script src="js/home.js"></script>
 <script src="js/timeline.js"></script>

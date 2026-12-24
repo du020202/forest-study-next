@@ -12,6 +12,8 @@
     { id: 'books', icon: '📚', label: '서재', kid: true },
     { id: 'scans', icon: '🗂️', label: '스캔함' },
     { id: 'notes', icon: '📝', label: '상담노트' },
+    { id: 'feedback', icon: '💬', label: '피드백' },
+    { id: 'links', icon: '🔗', label: '수업·숙제 링크', kid: true },
     { id: 'money', icon: '💳', label: '지출·일정' },
     { id: 'report', icon: '🖨️', label: '리포트' }
   ];
