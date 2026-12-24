@@ -127,7 +127,7 @@
     return function () { return snap() !== first; };
   }
 
-  function detail(b, units, books, done) {
+  function detail(b, units, books, scans, done) {
     var parent = S.isParent(), p = rate(units), dirty = null;
     var rows = [['과목', b.subject], ['교재', info(b)], ['기간', period(b)], ['부모 한줄평', b.parent_note], ['아이 한줄평', b.kid_note], ['다음 추천', b.next_reco]];
     var d = F.sheet(b.title,
@@ -139,8 +139,9 @@
       '<h3 class="sub">단원별 정답률' + (p === null ? '' : ' · 전체 ' + p + '%') + '</h3><div data-units>' +
       (parent ? '' : units.length ? '<ul class="units">' + units.map(function (u) {
         var q = rate([u]); return '<li><span>' + U.esc(u.title) + '</span>' + (q === null ? '<span class="muted">기록 없음</span>' : rateBar(q)) + '</li>';
-      }).join('') + '</ul>' : '<p class="muted">단원 기록이 없어요.</p>') + '</div>',
+      }).join('') + '</ul>' : '<p class="muted">단원 기록이 없어요.</p>') + '</div><div data-ev></div>',
       { wide: true, dirty: function () { return dirty && dirty(); } });
+    window.StudyRecords.evidence(d.querySelector('[data-ev]'), scans);
     if (!parent) return;
     dirty = unitEditor(d, b, units, done);
     d.addEventListener('click', function (e) {
@@ -170,7 +171,8 @@
   }
 
   function render(el, tools) {
-    return Promise.all([S.list('study_books', { order: '-updated_at' }), S.list('study_book_units', { order: 'idx' })]).then(function (r) {
+    return Promise.all([S.list('study_books', { order: '-updated_at' }), S.list('study_book_units', { order: 'idx' }),
+      S.list('study_scans', { eq: { status: 'confirmed' }, order: 'page_no', select: 'id,path,thumb_path,book_id' })]).then(function (r) {
       var books = r[0], by = {}, parent = S.isParent();
       r[1].forEach(function (u) { (by[u.book_id] = by[u.book_id] || []).push(u); });
       function reload() { return render(el, tools); }
@@ -194,7 +196,7 @@
       el.onclick = function (e) {
         var c = e.target.closest('[data-s]'), k = e.target.closest('[data-b]');
         if (c) { state.subject = c.dataset.s; draw(); }
-        else if (k) { var b = books.filter(function (x) { return x.id === k.dataset.b; })[0]; detail(b, by[b.id] || [], books, reload); }
+        else if (k) { var b = books.filter(function (x) { return x.id === k.dataset.b; })[0]; detail(b, by[b.id] || [], books, r[2].filter(function (s) { return s.book_id === b.id; }), reload); }
       };
       draw();
     });

@@ -62,9 +62,11 @@
       '<dl class="info">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
         return '<dt>' + r[0] + '</dt><dd>' + U.esc(r[1]) + '</dd>';
       }).join('') + '</dl>' +
+      '<div data-ev></div>' +
       (i.src === 'ach' && S.isParent() ? '<p class="muted">이 기록은 가족 대시보드 성취 탭에서 고칠 수 있어요.</p>' : '') +
       (i.src === 'book' ? '<p><a class="btn" href="#books" data-close>서재에서 보기</a></p>' : '') +
       (canEdit ? '<div class="frm-b"><span class="sp"></span><button type="button" class="btn primary" data-edit>수정</button></div>' : ''));
+    R.evidence(d.querySelector('[data-ev]'), i.scans);
     if (canEdit) d.querySelector('[data-edit]').addEventListener('click', function () {
       d.close();
       if (i.src === 'event') eventForm(i.row, done); else examForm(i.row, series, done);
@@ -125,7 +127,7 @@
               g.items.map(function (i) {
                 return '<li><button type="button" class="tl-i" data-i="' + all.indexOf(i) + '"><span class="seal">' + U.esc(i.emoji) + '</span>' +
                   '<span class="rt"><b>' + U.esc(i.title) + '</b><span>' + U.esc(i.sub || R.KINDS[i.kind].label) + '</span></span>' +
-                  '<span class="rv"><b>' + U.esc(i.value) + '</b><span>' + (i.hidden ? '🔒 ' : '') + U.esc(R.whenText(i)) + '</span></span></button></li>';
+                  '<span class="rv"><b>' + U.esc(i.value) + '</b><span>' + (i.scans.length ? '📎' + i.scans.length + ' ' : '') + (i.hidden ? '🔒 ' : '') + U.esc(R.whenText(i)) + '</span></span></button></li>';
               }).join('') + '</ol></section>';
           }).join('') : '<div class="empty"><b>아직 기록이 없어요</b>' + (parent ? '<p>오른쪽 위 버튼으로 첫 기록을 추가해 보세요.</p>' : '') + '</div>');
       }

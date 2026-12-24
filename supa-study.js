@@ -73,14 +73,26 @@
   /* opts: { select, order: 'col' | '-col', eq: {col: v}, limit } */
   function list(table, opts) {
     opts = opts || {};
+    function build() {
     var q = sb().from(table).select(opts.select || '*');
     Object.keys(opts.eq || {}).forEach(function (k) { q = q.eq(k, opts.eq[k]); });
     if (opts.order) {
       var desc = opts.order.charAt(0) === '-';
       q = q.order(desc ? opts.order.slice(1) : opts.order, { ascending: !desc });
     }
-    if (opts.limit) q = q.limit(opts.limit);
-    return q.then(data);
+    return q;
+    }
+    if (opts.limit) return build().limit(opts.limit).then(data);
+    /* 서버는 한 번에 1000행까지만 준다. study_ 표는 id 로 순서를 고정하고 끝까지 받는다 */
+    if (table.indexOf('study_') !== 0) return build().then(data);
+    var out = [], N = 1000;
+    function page(from) {
+      return build().order('id').range(from, from + N - 1).then(data).then(function (rows) {
+        out = out.concat(rows);
+        return rows.length < N ? out : page(from + N);
+      });
+    }
+    return page(0);
   }
   function count(table, eq) {
     var q = sb().from(table).select('id', { count: 'exact', head: true });
@@ -113,11 +125,29 @@
     });
   }
 
+  /* { 경로: 서명 주소 }. 볼 수 없는 파일은 빠진다 */
+  function signedUrls(paths, seconds) {
+    paths = paths.filter(Boolean);
+    if (!paths.length) return Promise.resolve({});
+    return sb().storage.from(cfg.bucket).createSignedUrls(paths, seconds || 3600).then(data).then(function (rows) {
+      var o = {}; rows.forEach(function (r) { if (r.signedUrl) o[r.path] = r.signedUrl; }); return o;
+    });
+  }
+  function download(path) { return sb().storage.from(cfg.bucket).download(path).then(data); }
+  function upload(path, blob) {
+    return sb().storage.from(cfg.bucket).upload(path, blob, { contentType: blob.type, cacheControl: '31536000' }).then(data);
+  }
+  function removeFiles(paths) {
+    paths = paths.filter(Boolean);
+    return paths.length ? sb().storage.from(cfg.bucket).remove(paths).then(data) : Promise.resolve();
+  }
+  function rpc(name, args) { return sb().rpc(name, args).then(data); }
+
   window.StudySupa = {
     sb: sb, open: open, signOut: signOut,
     member: function () { return member; },
     isParent: function () { return !!member && member.role === 'parent'; },
     list: list, count: count, insert: insert, update: update, remove: remove, upsert: upsert, removeMany: removeMany,
-    feed: feed, signedUrl: signedUrl
+    feed: feed, signedUrl: signedUrl, signedUrls: signedUrls, download: download, upload: upload, removeFiles: removeFiles, rpc: rpc
   };
 })();

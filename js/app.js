@@ -10,7 +10,7 @@
     { id: 'timeline', icon: '🗓️', label: '타임라인', kid: true },
     { id: 'analysis', icon: '📈', label: '성적·분석', stage: 'M3', desc: 'KMA·학원 평가·SR·리딩앤 추이와 단원별 정답률, 오답 원인을 비교합니다.' },
     { id: 'books', icon: '📚', label: '서재', kid: true },
-    { id: 'scans', icon: '🗂️', label: '스캔함', stage: 'M2', desc: '시험지·상장·오답 페이지를 올리고, 검수한 뒤 기록으로 확정합니다.' },
+    { id: 'scans', icon: '🗂️', label: '스캔함' },
     { id: 'notes', icon: '📝', label: '상담노트', stage: 'M4', desc: '학원·학교 상담과 관찰 메모를 날짜·기관·과목별로 찾아봅니다. 부모만 볼 수 있습니다.' },
     { id: 'money', icon: '💳', label: '지출·일정', stage: 'M4', desc: '응시료·캠프·학원·교재 지출과 다가오는 일정을 정리합니다.' },
     { id: 'report', icon: '🖨️', label: '리포트', stage: 'M3', desc: '원하는 항목만 골라 A4 1~2장으로 인쇄하거나 PDF로 저장합니다.' }
@@ -47,7 +47,13 @@
       if (current === t.id) el.innerHTML = '<div class="empty"><b>불러오지 못했어요</b><p>' + U.esc(e && e.message || e) + '</p></div>';
     });
   }
-  function route() { show((location.hash || '').replace(/^#\/?/, '') || 'home'); }
+  /* 저장하지 않은 내용이 있는 화면은 StudyApp.guard 에 확인 함수를 걸어 둔다 */
+  function route() {
+    var g = window.StudyApp.guard;
+    if (g && !g()) { history.replaceState(null, '', '#' + current); return; }
+    window.StudyApp.guard = null;
+    show((location.hash || '').replace(/^#\/?/, '') || 'home');
+  }
 
   function shell() {
     var m = S.member();

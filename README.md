@@ -12,8 +12,11 @@
 | `js/records.js` | 성취 기록 모으기 (연동 성취 + 직접 등록 + 완독). 홈과 타임라인이 같이 쓴다 |
 | `js/form.js` | 입력 폼과 상세 창 |
 | `js/home.js` `js/timeline.js` `js/books.js` | 홈, 타임라인, 서재 |
-| `supabase/` | `study_` 테이블, RLS, `study-scans` 버킷 정의 (이미 적용됨, 여러 번 실행해도 된다) |
-| `vendor/supabase.js` | supabase-js 브라우저 번들 |
+| `js/scanfile.js` `js/scans.js` | 스캔 읽기·줄이기(WebP), 클리너 파일명 규칙, 스캔함 |
+| `js/draft.js` `js/review.js` | AI 작업 묶음과 초안, 검수 화면 |
+| `tools/scan-prompt.md` | AI 작업 묶음에 들어가는 지시문과 초안 형식 |
+| `supabase/` | `study_` 테이블, RLS, `study-scans` 버킷, 검수 확정 함수 정의 (이미 적용됨, 여러 번 실행해도 된다) |
+| `vendor/` | supabase-js, pdf.js 5.7.284, JSZip 3.10.2 |
 
 ## 권한
 
@@ -23,13 +26,21 @@
 
 메뉴에서 탭을 숨기는 것은 편의이고, 실제 차단은 서버의 RLS 가 한다.
 
+## 스캔 클리너 연동
+
+클리너 결과(이미지 또는 ZIP)를 스캔함에 끌어다 놓는다. 파일명이 아래 규칙이면 종류·날짜·쪽·문항을 자동으로 채운다.
+
+`{YYYYMMDD}_{종류}_{제목}_p{쪽}[_q{문항}][_clean|_orig].{webp|jpg|png}` (예: `20261205_exam_KMA_p02_clean.webp`)
+
+종류는 `exam` `answer_sheet` `workbook` `award` `report_card` `other`. 같은 쪽의 `clean` 이 있으면 `orig` 는 올리지 않는다. 같이 넣은 `manifest.json` 의 `files: [{ file, role, kind, date, title, page, q }]` 가 있으면 파일명보다 우선한다.
+
 ## 단계
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
 | M0 | 스키마·버킷·RLS, 로그인, 역할별 메뉴, 홈 | 완료 |
 | M1 | 타임라인, 서재, 시험 수동 등록, 아이 읽기 화면 | 완료 |
-| M2 | 스캔 업로드·압축, 검수 화면, AI 작업 묶음 내보내기/가져오기 | |
+| M2 | 스캔 업로드·압축, 검수 화면, AI 작업 묶음 내보내기/가져오기 | 완료 |
 | M3 | 성적 비교·인사이트, A4 리포트 | |
 | M4 | 상담 노트, 지출·일정 | |
 
