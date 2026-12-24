@@ -5,7 +5,7 @@
   var S = window.StudySupa, SF = window.StudyScanFile;
   var RESULT = { correct: '정답', wrong: '오답', partial: '부분점수', skipped: '안 풂' };
   var CAUSE = { calc: '계산실수', concept: '개념부족', misread: '문제오해', time: '시간부족', untouched: '손안댐' };
-  var META = ['title', 'org', 'date', 'subject', 'score', 'max_score', 'percentile', 'rank_text', 'level_text', 'award', 'series_key', 'summary'];
+  var META = ['title', 'org', 'date', 'subject', 'score', 'max_score', 'percentile', 'rank_text', 'level_text', 'award', 'series_key', 'summary', 'unreadable'];
   var NUM = { score: 1, max_score: 1, percentile: 1 };
 
   function num(v) {
@@ -51,7 +51,7 @@
   }
   /* 반환: { updates:[{id,draft}], groups, items, warnings[] } */
   function read(text, groups) {
-    var j = parse(text), by = {}, up = [], warn = [], nG = 0, nI = 0;
+    var j = parse(text), by = {}, up = [], warn = [], fail = [], nG = 0, nI = 0;
     if (!Array.isArray(j.groups)) throw new Error('groups 목록이 없어요. 내보낸 지시문대로 만든 결과인지 확인해 주세요');
     groups.forEach(function (g) { by[g.id] = g; });
     j.groups.forEach(function (x) {
@@ -64,10 +64,13 @@
         return Object.assign(cleanItem(i), { scan_id: (s || g.scans[0]).id });
       });
       if (bad) warn.push(g.title + ': 문항 ' + bad + '개는 쪽을 알 수 없어 첫 쪽에 넣었어요');
-      if (!items.length) warn.push(g.title + ': 읽은 문항이 없어요');
-      up = up.concat(split(g, cleanMeta(x.meta), items)); nG++; nI += items.length;
+      /* 읽지 못한 묶음은 성공처럼 넘기지 않고 이유를 남긴다 */
+      var m = cleanMeta(x.meta), why = txt(x.unreadable) || m.unreadable || '';
+      if (!why && !items.length && !Object.keys(m).some(function (k) { return k !== 'title' && k !== 'date' && k !== 'subject'; })) why = '점수, 문항, 상 이름을 하나도 읽지 못했어요';
+      if (why) { m = { unreadable: why }; items = []; fail.push({ title: g.title, why: why }); }
+      up = up.concat(split(g, m, items)); nG++; nI += items.length;
     });
-    return { updates: up, groups: nG, items: nI, warnings: warn };
+    return { updates: up, groups: nG, items: nI, warnings: warn, failed: fail };
   }
 
   /* 25MB 안에서 담을 수 있는 묶음까지 담는다. 반환: { blob, done:[묶음], left:[묶음] } */

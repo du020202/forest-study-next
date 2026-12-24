@@ -28,7 +28,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (a) {
       var on = a.getAttribute('data-tab') === t.id;
       a.classList.toggle('on', on);
-      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (on) { a.setAttribute('aria-current', 'page'); a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 24; } else a.removeAttribute('aria-current');
     });
     var main = $('#main');
     main.innerHTML = '<header class="page-h"><h1>' + U.esc(t.label) + '</h1><div class="page-tools" id="pageTools"></div></header><div id="view"></div>';

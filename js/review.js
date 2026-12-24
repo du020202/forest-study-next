@@ -53,7 +53,8 @@
       (done ? '' : '<button type="button" class="btn" data-save>임시 저장</button>') + '<button type="button" class="btn primary" data-ok>' + (done ? '다시 확정' : '확정') + '</button>';
     el.innerHTML = '<div class="rv2"><section class="card rv-l"><div class="rv-b"><div class="chips" data-pages></div><span class="sp"></span>' +
       '<button type="button" class="btn ghost" data-z="-1" aria-label="작게">－</button><button type="button" class="btn ghost" data-z="1" aria-label="크게">＋</button><button type="button" class="btn ghost" data-turn aria-label="돌려 보기">↻</button></div><div class="rv-i"><img alt="스캔"></div></section>' +
-      '<div class="rv-r"><section class="card" data-form></section><section class="card" data-items></section><div class="frm-err" role="alert"></div></div></div>' + dl('dl-u', unitNames) + dl('dl-t', types) + dl('dl-s', ['수학', '영어', '국어', '과학', '한자']) + dl('dl-k', series);
+      '<div class="rv-r"><p class="nx' + (meta.unreadable ? ' bad' : '') + '">' + (meta.unreadable ? '<b>AI가 인식하지 못했어요.</b> ' + U.esc(meta.unreadable) + ' 직접 적거나, 학습 자료가 아니면 위의 <b>묶음 삭제</b>를 눌러 주세요.' :
+        done ? '이미 확정한 스캔이에요. 고친 뒤 <b>다시 확정</b>을 누르면 바뀐 내용이 반영돼요.' : '사진을 보며 아래 칸을 채우고 위의 <b>확정</b>을 누르면 기록에 반영돼요.') + '</p><section class="card" data-form></section><section class="card" data-items></section><div class="frm-err" role="alert"></div></div></div>' + dl('dl-u', unitNames) + dl('dl-t', types) + dl('dl-s', ['수학', '영어', '국어', '과학', '한자']) + dl('dl-k', series);
     var img = el.querySelector('.rv-i img'), form = el.querySelector('[data-form]'), tbl = el.querySelector('[data-items]'), err = el.querySelector('.frm-err');
 
     function view(n) {
